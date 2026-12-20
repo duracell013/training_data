@@ -49,12 +49,12 @@ def main():
     os.makedirs(token_dir, exist_ok=True)
     token_file = os.path.join(token_dir, "garmin_tokens.json")
 
-    with open(token_file, "w", encoding="utf-8") as f:
-        f.write(token_json)
+    #with open(token_file, "w", encoding="utf-8") as f:
+    #    f.write(token_json)
 
     # 3. Authenticate using the token store path
     garmin = Garmin()
-    garmin.login(token_dir)
+    garmin.login("/tmp/garminconnect")
 
     # 4. Determine target date (fallback to yesterday if empty for today)
     today = date.today()
