@@ -22,10 +22,22 @@ jobs:
           python -m pip install --upgrade pip
           pip install garminconnect requests
           pip show garminconnect
+      - name: Write Garmin token store
+        env:
+          GARMIN_TOKENS_JSON: ${{ secrets.GARMIN_TOKENS_JSON }}
+        run: |
+          mkdir -p /tmp/garminconnect
+          chmod 700 /tmp/garminconnect
+          printf '%s\n' "$GARMIN_TOKENS_JSON" > /tmp/garminconnect/garmin_tokens.json
+          chmod 600 /tmp/garminconnect/garmin_tokens.json
 
       - name: Run Garmin Sync
-        env:
-          GARMIN_TOKENS_BASE64: ${{ secrets.GARMIN_TOKENS_BASE64 }}
-          GH_PAT: ${{ secrets.GH_PAT }}
-          GIST_ID: ${{ secrets.GIST_ID }}
+#        env:
+#          GARMIN_TOKENS_BASE64: ${{ secrets.GARMIN_TOKENS_BASE64 }}
+#          GH_PAT: ${{ secrets.GH_PAT }}
+#          GIST_ID: ${{ secrets.GIST_ID }}
         run: python sync_garmin.py
+
+      - name: Remove token store
+        if: always()
+        run: rm -rf /tmp/garminconnect
