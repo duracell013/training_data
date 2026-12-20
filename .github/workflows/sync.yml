@@ -32,10 +32,10 @@ jobs:
           chmod 600 /tmp/garminconnect/garmin_tokens.json
 
       - name: Run Garmin Sync
-#        env:
+        env:
 #          GARMIN_TOKENS_BASE64: ${{ secrets.GARMIN_TOKENS_BASE64 }}
-#          GH_PAT: ${{ secrets.GH_PAT }}
-#          GIST_ID: ${{ secrets.GIST_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GIST_ID: ${{ secrets.GIST_ID }}
         run: python sync_garmin.py
 
       - name: Remove token store
