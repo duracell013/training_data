@@ -41,20 +41,21 @@ def extract_readiness_object(readiness_data):
 
 def main():
     # 1. Fetch and decode token string from GitHub Secret
-    #token_b64 = os.environ["GARMIN_TOKENS_BASE64"]
-    #token_json = base64.b64decode(token_b64).decode("utf-8")
+    token_b64 = os.environ["GARMIN_TOKENS_BASE64"]
+    token_json = base64.b64decode(token_b64).decode("utf-8")
 
     # 2. Reconstruct ~/.garminconnect/garmin_tokens.json
-    #token_dir = os.path.expanduser("~/.garminconnect")
-    #os.makedirs(token_dir, exist_ok=True)
-    #token_file = os.path.join(token_dir, "garmin_tokens.json")
+    token_dir = os.path.expanduser("~/.garminconnect")
+    os.makedirs(token_dir, exist_ok=True)
+    token_file = os.path.join(token_dir, "garmin_tokens.json")
 
-    #with open(token_file, "w", encoding="utf-8") as f:
-    #    f.write(token_json)
+    with open(token_file, "w", encoding="utf-8") as f:
+        f.write(token_json)
 
     # 3. Authenticate using the token store path
     garmin = Garmin()
-    garmin.login("/tmp/garminconnect")
+    garmin.login(token_file)
+    #garmin.login("/tmp/garminconnect")
 
     # 4. Determine target date (fallback to yesterday if empty for today)
     today = date.today()
